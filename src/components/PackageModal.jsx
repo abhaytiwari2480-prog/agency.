@@ -1076,16 +1076,9 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
 
             {!bookingSubmitted ? (
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-widest mb-1.5">
-                  <Sparkles className="w-4 h-4 text-blue-600" />
-                  <span>RESERVE EXPEDITION SEAT</span>
-                </div>
-                <h3 className="font-serif text-2xl font-bold text-slate-900 mb-2">
-                  Confirm Your Journey Reservation
+                <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-900 mb-4 pr-8 tracking-tight">
+                  Confirm Your Journey
                 </h3>
-                <p className="text-xs text-slate-600 mb-4">
-                  Provide your traveler details. Our reservation desk will immediately reserve your seats and connect via WhatsApp.
-                </p>
 
                 {/* Booking Summary Box */}
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5 mb-5">

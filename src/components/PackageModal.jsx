@@ -302,17 +302,10 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
     setDropPoint(hub.drop);
   };
 
-  // Handle WhatsApp direct booking
+  // Handle WhatsApp direct enquiry (single clean package line)
   const handleWhatsAppInquiry = () => {
     const text = encodeURIComponent(
-      `Hello Aura Trills! I want to talk with you regarding the *${packageItem.name}* package.\n\n` +
-      `• *Departure City*: ${activeCity.city} (${activeCity.daysShort || activeCity.days})\n` +
-      `• *Sharing Tier*: ${activeSharing.type}\n` +
-      `• *Number of People*: ${selectedGuests} Guest(s)\n` +
-      `• *Estimated Price*: ₹${totalPrice.toLocaleString('en-IN')}\n` +
-      `• *Pickup Point*: ${pickupPoint}\n` +
-      `• *Dropping Point*: ${dropPoint}\n\n` +
-      `Please confirm slot availability and next steps.`
+      `Hello Aura Trills! I want to talk with you regarding the *${packageItem.name}* package.`
     );
     window.open(`https://wa.me/918446345207?text=${text}`, '_blank');
   };

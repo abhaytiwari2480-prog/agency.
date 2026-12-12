@@ -6,6 +6,7 @@ const HERO_SCENES = [
     title: 'Manali',
     tag: 'Manali',
     image: '/hero-manali-new.jpg',
+    mobileBackdrop: '/hero-manali-mountains-4k.jpg',
     caption: 'Majestic snow-capped Himalayan peaks and evergreen pine forests of Manali under bright azure skies'
   },
   {
@@ -13,6 +14,7 @@ const HERO_SCENES = [
     title: 'Kedarnath',
     tag: 'Kedarnath',
     image: '/hero-kedarnath-new.jpg',
+    mobileBackdrop: '/memories-himalayan-snow-pass.jpg',
     caption: 'Sacred Kedarnath Temple nestled before towering snow-draped Himalayan summits under crisp morning light'
   },
   {
@@ -20,6 +22,7 @@ const HERO_SCENES = [
     title: 'Kerala',
     tag: 'Kerala',
     image: '/hero-kerala-new.jpg',
+    mobileBackdrop: '/hero-green-hill-standing.jpg',
     caption: 'Lush aerial coconut palm groves and tranquil emerald backwaters of God’s Own Country'
   }
 ];
@@ -28,12 +31,18 @@ export default function Hero({ onExploreJourneys }) {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const loaded = true;
 
-  // Quietly warm browser cache for scenes 2 & 3 after initial paint
+  // Quietly warm browser cache for scenes 2 & 3 (plus mobile scenic backdrops) after initial paint
   useEffect(() => {
     const preloadTimer = setTimeout(() => {
-      HERO_SCENES.slice(1).forEach((scene) => {
-        const img = new window.Image();
-        img.src = scene.image;
+      HERO_SCENES.forEach((scene, idx) => {
+        if (idx > 0) {
+          const img = new window.Image();
+          img.src = scene.image;
+        }
+        if (scene.mobileBackdrop) {
+          const bg = new window.Image();
+          bg.src = scene.mobileBackdrop;
+        }
       });
     }, 300);
     return () => clearTimeout(preloadTimer);
@@ -52,9 +61,27 @@ export default function Hero({ onExploreJourneys }) {
   return (
     <div id="hero" className="bg-[#F7F9FB]">
       {/* Full-Width Tall Majestic Hero Showcase — Crisp HD Vistas matching 16:9 proportions */}
-      <section className="relative w-full min-h-[360px] sm:h-[68vh] sm:min-h-[480px] lg:h-[76vh] lg:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
-        {/* Crisp Full-HD Background Images — Eager Native Decode Without Filter Blur */}
+      <section className="relative w-full min-h-[415px] sm:h-[68vh] sm:min-h-[480px] lg:h-[76vh] lg:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
+        {/* Crisp Full-HD Background Images: Complementary Scenic Backdrop on Mobile, Full Hero Photo on Desktop */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-slate-800">
+          {/* Mobile Complementary Atmospheric Backdrop (distinct from foreground card) */}
+          {HERO_SCENES.map((scene, idx) => (
+            <img
+              key={`mob-bg-${scene.id}`}
+              src={scene.mobileBackdrop || scene.image}
+              alt=""
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              sizes="100vw"
+              className={`lg:hidden absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+                activeSceneIndex === idx
+                  ? 'opacity-100 z-10'
+                  : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            />
+          ))}
+
+          {/* Desktop Background Images */}
           {HERO_SCENES.map((scene, idx) => (
             <img
               key={scene.id}
@@ -64,7 +91,7 @@ export default function Hero({ onExploreJourneys }) {
               decoding={idx === 0 ? 'sync' : 'async'}
               sizes="100vw"
               fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+              className={`hidden lg:block absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -83,9 +110,9 @@ export default function Hero({ onExploreJourneys }) {
 
         {/* Hero Main Content with Cool Clean Typography & Scene Selector */}
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-10 w-full">
-          {/* MOBILE VIEW: Centered High-Quality Framed Showcase Card (No Rating Clutter) */}
+          {/* MOBILE VIEW: Taller High-Quality Framed Showcase Card (Distinct Scenic Backdrop Behind) */}
           <div className="lg:hidden space-y-3.5">
-            <div className="relative w-full aspect-[16/10] max-w-md mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
+            <div className="relative w-full h-[270px] sm:h-[310px] max-w-md mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
               {HERO_SCENES.map((scene, idx) => (
                 <img
                   key={`mobile-${scene.id}`}

@@ -104,11 +104,8 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                 {AGENCY_NAME}
               </span>
               <h3 className="font-sans text-xl font-bold text-slate-900 tracking-tight leading-snug">
-                Plan Your Next Trip
+                Plan Your Trip
               </h3>
-              <p className="text-xs sm:text-[13px] text-slate-500 mt-1 font-normal leading-relaxed">
-                Share your quick trip details & get verified prices for families, friends, couples & students.
-              </p>
             </div>
 
             <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5 text-left">

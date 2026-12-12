@@ -16,8 +16,8 @@ const PACKAGE_CATEGORY_TABS = [
     id: 'all',
     label: 'Famous Packages',
     destIds: [
-      'manali', 'kerala', 'spiti', 'ladakh', 'pachmarhi',
-      'kashmir', 'meghalaya', 'goa',
+      'manali', 'kerala', 'spiti', 'ladakh',
+      'kashmir', 'goa',
       'ooty', 'darjeeling', 'rishikesh', 'varanasi', 'shimla', 'konkan'
     ]
   },
@@ -193,10 +193,10 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
                       setSearchQuery('');
                       setActiveCategory(tab.id);
                     }}
-                    className={`shrink-0 py-2.5 border-b-2 text-xs sm:text-[13px] tracking-tight transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`shrink-0 py-2.5 border-b-2 text-[13px] sm:text-sm tracking-tight transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                       isActive
-                        ? 'border-[#0369A1] text-[#0369A1] font-semibold'
-                        : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300 font-medium'
+                        ? 'border-[#0369A1] text-[#0369A1] font-extrabold'
+                        : 'border-transparent text-slate-800 hover:text-slate-950 hover:border-slate-400 font-bold'
                     }`}
                   >
                     <span>{tab.label}</span>

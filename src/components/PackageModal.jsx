@@ -801,26 +801,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                   >
                     Enquire Now
                   </button>
-
-                  <div className="pt-2 border-t border-slate-100 space-y-2.5">
-                    <button
-                      onClick={handleWhatsAppInquiry}
-                      className="w-full py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                    >
-                      <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span className="whitespace-nowrap">TALK TO AN EXPERT</span>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        if (onDownloadPackage) onDownloadPackage(packageItem);
-                      }}
-                      className="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-blue-500 hover:bg-blue-50/70 text-slate-700 hover:text-blue-700 font-medium text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>DOWNLOAD ITINERARY (PDF)</span>
-                    </button>
-                  </div>
                 </div>
               ) : (
                 <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
@@ -947,25 +927,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onDownloadP
                         </div>
                       </div>
                     </div>
-
-                    {/* Talk to an Expert: Single line without wrapping */}
-                    <button
-                      onClick={handleWhatsAppInquiry}
-                      className="w-full py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                    >
-                      <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span className="whitespace-nowrap">TALK TO AN EXPERT</span>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        if (onDownloadPackage) onDownloadPackage(packageItem);
-                      }}
-                      className="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:border-blue-500 hover:bg-blue-50/70 text-slate-700 hover:text-blue-700 font-semibold text-xs uppercase tracking-[0.14em] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Download Trip PDF</span>
-                    </button>
                   </div>
 
                 </div>

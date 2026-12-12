@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, MapPin, Users, Phone, User } from 'lucide-react';
+import { X, CheckCircle2 } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 import { saveVisitorEnquiry } from '../lib/supabase';
 import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
@@ -100,37 +100,35 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
         {!submitted ? (
           <div>
             <div className="mb-5 text-left pr-6">
-              <span className="text-[10.5px] uppercase tracking-[0.2em] text-sky-600 font-semibold block mb-1">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-sky-600 font-semibold block mb-1">
                 {AGENCY_NAME}
               </span>
-              <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-800 tracking-tight leading-snug">
+              <h3 className="font-sans text-xl font-bold text-slate-900 tracking-tight leading-snug">
                 Plan Your Next Trip
               </h3>
-              <p className="text-xs text-slate-500 mt-1 font-normal">
-                Share your quick trip details & get best verified prices for families, friends, couples & students.
+              <p className="text-xs sm:text-[13px] text-slate-500 mt-1 font-normal leading-relaxed">
+                Share your quick trip details & get verified prices for families, friends, couples & students.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5 text-left">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-sky-600" />
-                  <span>Name</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Name
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
+                  placeholder="Your full name"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-normal"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-sky-600" />
-                  <span>Destination</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Destination
                 </label>
                 <input
                   type="text"
@@ -138,32 +136,39 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="Where do you want to go? (e.g. Manali, Spiti)"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-normal"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-sky-600" />
-                    <span>No. of People</span>
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    required
-                    value={peopleCount}
-                    onChange={(e) => setPeopleCount(sanitizeDigits(e.target.value))}
-                    placeholder="e.g. 4"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  No. of people
+                </label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  value={peopleCount}
+                  onChange={(e) => setPeopleCount(sanitizeDigits(e.target.value))}
+                  placeholder="e.g. 4"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-normal"
+                />
+              </div>
 
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1 flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-sky-600" />
-                    <span>Phone Number</span>
-                  </label>
+              <div>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Mobile number
+                </label>
+                <div
+                  className={`flex items-center bg-white border rounded-xl overflow-hidden focus-within:ring-2 transition-all ${
+                    phoneError
+                      ? 'border-rose-500 focus-within:border-rose-500 focus-within:ring-rose-100'
+                      : 'border-slate-200 focus-within:border-sky-500 focus-within:ring-sky-100'
+                  }`}
+                >
+                  <span className="px-3.5 py-2.5 text-sm font-medium text-slate-700 border-r border-slate-200 bg-slate-50 select-none">
+                    +91
+                  </span>
                   <input
                     type="tel"
                     inputMode="numeric"
@@ -174,23 +179,21 @@ export default function VisitorEnquiryModal({ isOpen, onClose }) {
                       setPhone(clean);
                       if (phoneError && clean.length >= 10) setPhoneError('');
                     }}
-                    placeholder="10-digit mobile no."
-                    className={`w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all ${
-                      phoneError ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-100' : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
-                    }`}
+                    placeholder="10-digit mobile number"
+                    className="w-full bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none font-normal"
                   />
-                  {phoneError && (
-                    <p className="mt-1 text-[11px] font-medium text-rose-600">{phoneError}</p>
-                  )}
                 </div>
+                {phoneError && (
+                  <p className="mt-1 text-xs font-medium text-rose-600">{phoneError}</p>
+                )}
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full mt-2 py-3 bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-semibold text-xs uppercase tracking-[0.16em] rounded-xl transition-all shadow-sm cursor-pointer"
+                className="w-full mt-2 py-3 bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-semibold text-sm rounded-xl transition-all shadow-sm cursor-pointer"
               >
-                {submitting ? 'Submitting...' : 'Submit'}
+                {submitting ? 'Submitting...' : 'Continue'}
               </button>
             </form>
           </div>

@@ -2,6 +2,24 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { X, ArrowRight, Clock, CheckCircle2, ChevronLeft, ShieldCheck } from 'lucide-react';
 import { PACKAGES } from '../data/travelData';
 
+function formatDaysNights(durationText) {
+  const raw = String(durationText || '').trim();
+  if (!raw) return 'Custom';
+  if (/^\d+\s*D\s*\/\s*\d+\s*N$/i.test(raw)) {
+    return raw.toUpperCase().replace(/\s+/g, ' ');
+  }
+  const dnMatch = raw.match(/(\d+)\s*Days?\s*\/\s*(\d+)\s*Nights?/i);
+  if (dnMatch) {
+    return `${dnMatch[1]}D / ${dnMatch[2]}N`;
+  }
+  const daysOnly = raw.match(/(\d+)\s*Days?/i);
+  if (daysOnly) {
+    const d = Number(daysOnly[1]);
+    return d > 1 ? `${d}D / ${d - 1}N` : `${d}D`;
+  }
+  return raw;
+}
+
 export default function DestinationModal({
   destination,
   initialScrollTop = 0,
@@ -121,11 +139,11 @@ export default function DestinationModal({
                       </div>
                     )}
 
-                    {/* Bottom Left Duration Badge (⏱ 5D / 4N, ⏱ 7D / 6N) */}
+                    {/* Bottom Left Duration Badge (XD / YN format) */}
                     <div className="absolute bottom-3 left-3 z-10">
-                      <span className="text-xs font-bold text-white bg-black/75 backdrop-blur-md px-3 py-1 rounded-md flex items-center gap-1.5 border border-white/10">
+                      <span className="text-xs font-bold text-white bg-black/75 backdrop-blur-md px-3 py-1 rounded-md flex items-center gap-1.5 border border-white/10 tabular-nums">
                         <Clock className="w-3.5 h-3.5 text-white" />
-                        <span>{pkg.duration}</span>
+                        <span>{formatDaysNights(pkg.duration)}</span>
                       </span>
                     </div>
                   </div>

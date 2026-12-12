@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, Sparkles, Globe, MapPin, Calendar, Users, User, Phone } from 'lucide-react';
+import { X, CheckCircle2, Globe, MapPin } from 'lucide-react';
 import { AGENCY_NAME } from '../data/travelData';
 import { saveCustomTripRequest } from '../lib/supabase';
 import { sanitizeDigits, isValidTenDigitPhone, PHONE_ERROR_MESSAGE } from '../lib/validation';
@@ -87,11 +87,10 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
 
         {!sent ? (
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-sky-600 font-bold mb-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-sky-600" />
-              <span>{isTrekMode ? 'CUSTOMIZE TREKS & CAMPS' : 'CUSTOMIZE PACKAGES'}</span>
+            <div className="text-[11px] uppercase tracking-[0.18em] text-sky-600 font-semibold mb-1">
+              {isTrekMode ? 'Customize Treks & Camps' : 'Customize Packages'}
             </div>
-            <h3 className="font-sans text-xl sm:text-2xl font-extrabold text-slate-950 mb-4 leading-tight tracking-tight">
+            <h3 className="font-sans text-xl sm:text-2xl font-bold text-slate-900 mb-4 leading-snug tracking-tight">
               {isTrekMode ? 'Customize All Treks' : 'Customize Any National or International Package'}
             </h3>
 
@@ -125,34 +124,30 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
               </div>
             )}
 
-            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5">
               {/* 1. Name */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
-                  <User className="w-3 h-3 text-sky-600" />
-                  <span>Your Name</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Name
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                  placeholder="Your full name"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-normal transition-all"
                 />
               </div>
 
               {/* 2. Destination */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-sky-600" />
-                  <span>
-                    {isTrekMode
-                      ? 'Trek / Campsite / Route'
-                      : tripScope === 'national'
-                      ? 'Destination'
-                      : 'International Destination'}
-                  </span>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  {isTrekMode
+                    ? 'Trek / Campsite / Route'
+                    : tripScope === 'national'
+                    ? 'Destination'
+                    : 'International Destination'}
                 </label>
                 <input
                   type="text"
@@ -161,21 +156,20 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder={
                     isTrekMode
-                      ? 'e.g. Hampta Pass, Kedarkantha, Chopta, Triund...'
+                      ? 'e.g. Hampta Pass, Kedarkantha, Chopta, Triund'
                       : tripScope === 'national'
-                      ? 'e.g. Manali, Spiti, Ladakh, Coorg, Kerala...'
-                      : 'e.g. Bali, Vietnam, Dubai, Thailand, Europe...'
+                      ? 'e.g. Manali, Spiti, Ladakh, Coorg, Kerala'
+                      : 'e.g. Bali, Vietnam, Dubai, Thailand, Europe'
                   }
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition-all font-normal"
                 />
               </div>
 
               {/* 3. Number of People & 4. Days of Travel */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
-                    <Users className="w-3 h-3 text-sky-600" />
-                    <span>Number of People</span>
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                    Number of people
                   </label>
                   <input
                     type="text"
@@ -184,13 +178,12 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                     value={groupSize}
                     onChange={(e) => setGroupSize(sanitizeDigits(e.target.value))}
                     placeholder="e.g. 4"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-normal transition-all"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-sky-600" />
-                    <span>Days of Travel</span>
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                    Days of travel
                   </label>
                   <input
                     type="text"
@@ -198,34 +191,42 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                     value={dates}
                     onChange={(e) => setDates(e.target.value)}
                     placeholder="e.g. 5 Days"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none font-normal transition-all"
                   />
                 </div>
               </div>
 
               {/* 5. Mobile / WhatsApp Number */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1 flex items-center gap-1">
-                  <Phone className="w-3 h-3 text-sky-600" />
-                  <span>Phone / WhatsApp Number</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Mobile number
                 </label>
-                <input
-                  type="tel"
-                  inputMode="numeric"
-                  required
-                  value={contact}
-                  onChange={(e) => {
-                    const clean = sanitizeDigits(e.target.value).slice(0, 12);
-                    setContact(clean);
-                    if (phoneError && clean.length >= 10) setPhoneError('');
-                  }}
-                  placeholder="10-digit number (e.g. 9876543210)"
-                  className={`w-full bg-slate-50 border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none font-medium ${
-                    phoneError ? 'border-rose-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-100' : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-100'
+                <div
+                  className={`flex items-center bg-white border rounded-xl overflow-hidden focus-within:ring-2 transition-all ${
+                    phoneError
+                      ? 'border-rose-500 focus-within:border-rose-500 focus-within:ring-rose-100'
+                      : 'border-slate-200 focus-within:border-sky-500 focus-within:ring-sky-100'
                   }`}
-                />
+                >
+                  <span className="px-3.5 py-2.5 text-sm font-medium text-slate-700 border-r border-slate-200 bg-slate-50 select-none">
+                    +91
+                  </span>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    required
+                    value={contact}
+                    onChange={(e) => {
+                      const clean = sanitizeDigits(e.target.value).slice(0, 12);
+                      setContact(clean);
+                      if (phoneError && clean.length >= 10) setPhoneError('');
+                    }}
+                    placeholder="10-digit mobile number"
+                    className="w-full bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none font-normal"
+                  />
+                </div>
                 {phoneError && (
-                  <p className="mt-1 text-[11px] font-medium text-rose-600">{phoneError}</p>
+                  <p className="mt-1 text-xs font-medium text-rose-600">{phoneError}</p>
                 )}
               </div>
 
@@ -233,7 +234,7 @@ export default function ConciergeModal({ isOpen, onClose, initialDestination = '
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 px-4 bg-[#0F172A] hover:bg-sky-600 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer"
+                  className="w-full py-3 px-4 bg-[#0F172A] hover:bg-sky-600 disabled:opacity-60 text-white font-semibold text-sm rounded-xl transition-all shadow-md cursor-pointer"
                 >
                   {submitting ? 'Submitting...' : 'Request Custom Package'}
                 </button>

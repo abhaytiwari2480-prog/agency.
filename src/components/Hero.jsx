@@ -39,12 +39,20 @@ export default function Hero({ onExploreJourneys }) {
     return () => clearTimeout(preloadTimer);
   }, []);
 
+  // Automatically slide hero scenes every 5.5 seconds (resets cleanly on manual tap)
+  useEffect(() => {
+    const slideTimer = setTimeout(() => {
+      setActiveSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
+    }, 5500);
+    return () => clearTimeout(slideTimer);
+  }, [activeSceneIndex]);
+
   const currentScene = HERO_SCENES[activeSceneIndex];
 
   return (
     <div id="hero" className="bg-[#F7F9FB]">
       {/* Full-Width Tall Majestic Hero Showcase — Crisp HD Vistas matching 16:9 proportions */}
-      <section className="relative w-full h-[48vh] min-h-[300px] max-h-[380px] sm:h-[68vh] sm:min-h-[480px] lg:h-[76vh] lg:max-h-[680px] flex flex-col justify-end sm:justify-center overflow-hidden text-white">
+      <section className="relative w-full min-h-[360px] sm:h-[68vh] sm:min-h-[480px] lg:h-[76vh] lg:max-h-[680px] flex flex-col justify-center overflow-hidden text-white">
         {/* Crisp Full-HD Background Images — Eager Native Decode Without Filter Blur */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-slate-800">
           {HERO_SCENES.map((scene, idx) => (
@@ -56,7 +64,7 @@ export default function Hero({ onExploreJourneys }) {
               decoding={idx === 0 ? 'sync' : 'async'}
               sizes="100vw"
               fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
                 activeSceneIndex === idx
                   ? 'opacity-100 z-10'
                   : 'opacity-0 z-0 pointer-events-none'
@@ -64,34 +72,95 @@ export default function Hero({ onExploreJourneys }) {
             />
           ))}
 
+          {/* Mobile subtle ambient scrim so floating showcase frame stands out sharply */}
+          <div className="lg:hidden absolute inset-0 bg-slate-950/35 z-10 pointer-events-none"></div>
+
           {/* Minimal edge-only scrims so the HD photography stays vibrant, sharp, and natural */}
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/20 via-transparent to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute inset-y-0 left-0 w-4/5 md:w-1/2 bg-gradient-to-r from-slate-950/40 via-slate-950/12 to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <div className="hidden lg:block absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/20 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <div className="hidden lg:block absolute inset-y-0 left-0 w-4/5 md:w-1/2 bg-gradient-to-r from-slate-950/40 via-slate-950/12 to-transparent z-10 pointer-events-none"></div>
+          <div className="hidden lg:block absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent z-10 pointer-events-none"></div>
         </div>
 
         {/* Hero Main Content with Cool Clean Typography & Scene Selector */}
-        <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-24 pb-8 sm:pb-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end sm:items-center">
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 pb-6 sm:pt-24 sm:pb-10 w-full">
+          {/* MOBILE VIEW: Centered High-Quality Framed Showcase Card (No Rating Clutter) */}
+          <div className="lg:hidden space-y-3.5">
+            <div className="relative w-full aspect-[16/10] max-w-md mx-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-white/25 bg-slate-900">
+              {HERO_SCENES.map((scene, idx) => (
+                <img
+                  key={`mobile-${scene.id}`}
+                  src={scene.image}
+                  alt={scene.caption}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding={idx === 0 ? 'sync' : 'async'}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ease-out ${
+                    activeSceneIndex === idx
+                      ? 'opacity-100 z-10'
+                      : 'opacity-0 z-0 pointer-events-none'
+                  }`}
+                />
+              ))}
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent z-20 pointer-events-none" />
+              <div className="absolute bottom-3.5 left-4 right-4 z-30 flex items-end justify-between gap-2">
+                <h1 className="font-sans text-xl font-bold uppercase tracking-wide text-white drop-shadow-sm leading-none">
+                  {currentScene.title}
+                </h1>
+                <div className="flex items-center gap-1.5">
+                  {HERO_SCENES.map((scene, idx) => (
+                    <button
+                      key={`dot-${scene.id}`}
+                      type="button"
+                      onClick={() => setActiveSceneIndex(idx)}
+                      aria-label={`View ${scene.title}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        activeSceneIndex === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/80'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Scene Switcher Pills Below Card */}
+            <div className="flex items-center justify-center gap-2">
+              {HERO_SCENES.map((scene, idx) => (
+                <button
+                  key={`pill-${scene.id}`}
+                  type="button"
+                  onClick={() => setActiveSceneIndex(idx)}
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                    activeSceneIndex === idx
+                      ? 'bg-white text-slate-900 shadow-sm'
+                      : 'bg-slate-950/45 text-white/90 border border-white/25 backdrop-blur-sm'
+                  }`}
+                >
+                  {scene.tag}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* DESKTOP VIEW: Original Tall Full-HD Hero Layout + Preview Cards */}
+          <div className="hidden lg:grid grid-cols-12 gap-6 items-center">
             {/* LEFT: Clean, Crisp Headline & Scene Switcher */}
-            <div className="lg:col-span-6">
+            <div className="col-span-6">
               <div
                 className={`relative inline-block transition-all duration-1000 ${
                   loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
                 style={{ transitionDelay: '220ms' }}
               >
-                <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
+                <div className="font-sans text-6xl xl:text-7xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_2px_18px_rgba(15,23,42,0.55)]">
                   {currentScene.title}
-                </h1>
+                </div>
 
                 {/* Scene Filter Pills */}
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-4 mb-1">
+                <div className="flex flex-wrap items-center gap-2 mt-4 mb-1">
                   {HERO_SCENES.map((scene, idx) => (
                     <button
                       key={scene.id}
                       onClick={() => setActiveSceneIndex(idx)}
-                      className={`px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                         activeSceneIndex === idx
                           ? 'bg-white text-slate-900 shadow-sm'
                           : 'bg-slate-950/35 text-white/90 hover:text-white hover:bg-slate-950/55 border border-white/25 backdrop-blur-sm'
@@ -101,32 +170,11 @@ export default function Hero({ onExploreJourneys }) {
                     </button>
                   ))}
                 </div>
-
-                {/* Mobile Compact Scene Thumbnails */}
-                <div className="mt-4 flex lg:hidden items-center gap-2.5 overflow-x-auto py-1 px-0.5 no-scrollbar">
-                  {HERO_SCENES.map((scene, idx) => (
-                    <button
-                      key={scene.id}
-                      onClick={() => setActiveSceneIndex(idx)}
-                      className={`relative w-16 h-14 rounded-xl overflow-hidden shrink-0 transition-all cursor-pointer ${
-                        activeSceneIndex === idx
-                          ? 'scale-105 opacity-100 shadow-lg'
-                          : 'opacity-75 hover:opacity-95'
-                      }`}
-                    >
-                      <img src={scene.image} alt={scene.tag} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-                      <span className="absolute bottom-1 left-1 right-1 text-[8px] font-bold text-white uppercase truncate">
-                        {scene.tag}
-                      </span>
-                    </button>
-                  ))}
-                </div>
               </div>
             </div>
 
             {/* RIGHT: Cool Floating HD Preview Cards (Manali, Kedarnath, Kerala) */}
-            <div className="hidden lg:flex lg:col-span-6 justify-end items-center gap-3">
+            <div className="col-span-6 flex justify-end items-center gap-3">
               {HERO_SCENES.map((scene, idx) => (
                 <div
                   key={scene.id}

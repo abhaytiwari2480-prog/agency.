@@ -67,7 +67,7 @@ function normalizeCancellationPolicyItem(item) {
   return { timing, note, refund };
 }
 
-export default function PackageModal({ packageItem, onClose, onBack, onOpenPlanner, onDownloadPackage }) {
+export default function PackageModal({ packageItem, onClose, onBack, onDownloadPackage }) {
   // Key state hooks
   const [selectedCityId, setSelectedCityId] = useState('');
   const [selectedSharingId, setSelectedSharingId] = useState('quad');
@@ -808,7 +808,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                       className="w-full py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span className="whitespace-nowrap">TALK TO AN EXPERT (+91-8446345207)</span>
+                      <span className="whitespace-nowrap">TALK TO AN EXPERT</span>
                     </button>
 
                     <button
@@ -954,7 +954,7 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                       className="w-full py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all shadow-sm border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span className="whitespace-nowrap">TALK TO AN EXPERT (+91-8446345207)</span>
+                      <span className="whitespace-nowrap">TALK TO AN EXPERT</span>
                     </button>
 
                     <button
@@ -966,23 +966,6 @@ export default function PackageModal({ packageItem, onClose, onBack, onOpenPlann
                       <Download className="w-3.5 h-3.5" />
                       <span>Download Trip PDF</span>
                     </button>
-                  </div>
-
-                  <div className="pt-2 text-center text-xs text-slate-500">
-                    <span>Can't find your dates? </span>
-                    <button
-                      onClick={() => {
-                        onClose();
-                        onOpenPlanner(packageItem.name);
-                      }}
-                      className="font-bold text-blue-600 hover:underline cursor-pointer"
-                    >
-                      Customize your trip →
-                    </button>
-                  </div>
-
-                  <div className="text-[10px] text-slate-400 text-center leading-relaxed">
-                    🔒 100% Verified Stays • 24/7 Road Captain Support
                   </div>
 
                 </div>

@@ -137,20 +137,26 @@ export default function Navbar({
           </button>
         </nav>
 
-        {/* RIGHT: Search Button */}
+        {/* RIGHT: Search Button with Soft Cool Blurred Border Glow */}
         <div
           className={`flex items-center gap-2 transition-all duration-700 ${
             loaded ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
           }`}
         >
-          <button
-            onClick={onOpenSearch}
-            aria-label="Search destinations"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 border-slate-200/80"
-          >
-            <Search className="w-3.5 h-3.5" />
-            <span>Search</span>
-          </button>
+          <div className="relative group">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-0.5 rounded-full bg-gradient-to-r from-sky-400/65 via-blue-500/50 to-cyan-400/65 blur-sm opacity-75 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+            />
+            <button
+              onClick={onOpenSearch}
+              aria-label="Search destinations"
+              className="relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border bg-white/90 hover:bg-white text-slate-800 border-sky-200/90 backdrop-blur-md shadow-xs"
+            >
+              <Search className="w-3.5 h-3.5 text-sky-600" />
+              <span>Search</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

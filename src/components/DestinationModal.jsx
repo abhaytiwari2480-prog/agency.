@@ -25,7 +25,6 @@ export default function DestinationModal({
   initialScrollTop = 0,
   onClose,
   onSelectPackage,
-  onOpenPlanner,
 }) {
   const scrollContainerRef = useRef(null);
 
@@ -248,12 +247,6 @@ export default function DestinationModal({
                     >
                       Enquire on WhatsApp
                     </a>
-                    <button
-                      onClick={() => onOpenPlanner && onOpenPlanner(destination.name)}
-                      className="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
-                    >
-                      Customize Trip →
-                    </button>
                   </div>
                 </div>
               </div>

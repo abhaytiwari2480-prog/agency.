@@ -29,11 +29,11 @@ export default function TreksAndCamping({ onSelectDestination }) {
   return (
     <section
       id="treks-camping"
-      className="py-10 sm:py-14 bg-white border-t border-slate-200/70 relative overflow-hidden"
+      className="pt-6 pb-8 sm:pt-8 sm:pb-10 bg-white border-t border-slate-200/70 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* Section Header */}
-        <div className="mb-6 pb-4 border-b border-slate-200/80">
+        <div className="mb-5 pb-3 border-b border-slate-200/80">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 mb-1.5">
               <Tent className="w-3.5 h-3.5 text-slate-500" />

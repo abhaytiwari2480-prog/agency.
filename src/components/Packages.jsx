@@ -82,7 +82,7 @@ export default function Packages({ onSelectDestination, onSelectPackage, onOpenP
       ).sort((a, b) => currentTab.destIds.indexOf(a.id) - currentTab.destIds.indexOf(b.id));
 
   return (
-    <section id="packages" className="pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[#F9FAFB] text-[#111827] relative overflow-visible transition-colors duration-500">
+    <section id="packages" className="pt-6 sm:pt-8 pb-6 sm:pb-8 bg-[#F9FAFB] text-[#111827] relative overflow-visible transition-colors duration-500">
       {/* Interactive Mouse-Reactive Animated Dots Canvas */}
       <InteractiveDotsCanvas />
 

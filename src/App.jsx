@@ -206,7 +206,7 @@ export default function App() {
         onTalkToExpert={() => setIsConciergeOpen(true)}
       />
 
-      {/* 10. Premium Footer */}
+      {/* 10. Clean Minimal Footer */}
       <Footer
         onNavigate={(id) => {
           const el = document.getElementById(id);
@@ -214,7 +214,6 @@ export default function App() {
             el.scrollIntoView({ behavior: 'smooth' });
           }
         }}
-        onTalkToExpert={() => setIsConciergeOpen(true)}
         onOpenPlanner={() => handleOpenPlanner()}
       />
 

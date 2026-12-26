@@ -52,14 +52,19 @@ function doPost(e) {
 
     var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
 
-    // 1. Master Sheet with all leads day-by-day
+    // Master Sheet with all leads (Date, Day & Time included in every row)
     var masterSheet = ss.getSheetByName('All Leads (Live)') || ss.insertSheet('All Leads (Live)');
     ensureSheetHeaders(masterSheet);
 
+    var now = new Date();
+    var dayStr = data.day || Utilities.formatDate(now, 'Asia/Kolkata', 'EEEE');
+    var dateStr = data.date || Utilities.formatDate(now, 'Asia/Kolkata', 'dd/MM/yyyy');
+    var timeStr = data.time || Utilities.formatDate(now, 'Asia/Kolkata', 'hh:mm a');
+
     var row = [
-      data.day || '',
-      data.date || '',
-      data.time || '',
+      dayStr,
+      dateStr,
+      timeStr,
       data.lead_type || '',
       data.name || '',
       data.phone || '',
@@ -69,12 +74,6 @@ function doPost(e) {
       data.details || ''
     ];
     masterSheet.appendRow(row);
-
-    // 2. Separate Daily Sheet Tab (e.g. "2026-12-11 (Fri)") for instant day-wise breakdown
-    var tabName = ((data.iso_date || data.date || 'Today') + ' (' + (data.day_short || data.day || '') + ')').substring(0, 95);
-    var daySheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
-    ensureSheetHeaders(daySheet);
-    daySheet.appendRow(row);
 
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true }))

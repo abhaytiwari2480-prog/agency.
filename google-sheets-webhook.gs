@@ -59,7 +59,7 @@ function doPost(e) {
     var now = new Date();
     var dayStr = data.day || Utilities.formatDate(now, 'Asia/Kolkata', 'EEEE');
     var dateStr = data.date || Utilities.formatDate(now, 'Asia/Kolkata', 'dd/MM/yyyy');
-    var timeStr = data.time || Utilities.formatDate(now, 'Asia/Kolkata', 'hh:mm a');
+    var timeStr = (data.time || Utilities.formatDate(now, 'Asia/Kolkata', 'hh:mm a')).toUpperCase();
 
     var row = [
       dayStr,
@@ -74,6 +74,12 @@ function doPost(e) {
       data.details || ''
     ];
     masterSheet.appendRow(row);
+
+    // Ensure Date & Time (IST) columns always show DD/MM/YYYY and hh:mm AM/PM (not 24-hour time)
+    var lastRow = masterSheet.getLastRow();
+    if (lastRow >= 2) {
+      masterSheet.getRange(2, 3, lastRow - 1, 1).setNumberFormat('hh:mm AM/PM');
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true }))

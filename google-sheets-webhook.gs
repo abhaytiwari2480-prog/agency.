@@ -12,6 +12,8 @@
  * 6. Share that /exec URL in chat (or put it in VITE_GOOGLE_SHEET_WEBHOOK_URL).
  */
 
+var SPREADSHEET_ID = '1W_SXFl3OBb-T619HU6Vc85C_V9wKxAceF4T6ijH9qWs';
+
 var HEADERS = [
   'Day',
   'Date',
@@ -37,12 +39,18 @@ function ensureSheetHeaders(sheet) {
   }
 }
 
+function doGet() {
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, message: 'Aura Thrills Google Sheet Webhook Active' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   try {
     var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
     var data = JSON.parse(raw);
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID);
 
     // 1. Master Sheet with all leads day-by-day
     var masterSheet = ss.getSheetByName('All Leads (Live)') || ss.insertSheet('All Leads (Live)');
